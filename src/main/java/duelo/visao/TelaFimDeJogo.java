@@ -4,6 +4,7 @@ import duelo.configuracao.ConfiguracaoJogo;
 import duelo.configuracao.ConfiguracoesPartida;
 import duelo.modelo.Lado;
 import duelo.nucleo.EstatisticasPartida;
+import duelo.persistencia.RepositorioDados;
 import duelo.rede.SessaoLan;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -95,6 +96,14 @@ public class TelaFimDeJogo {
         if (modoLan) {
             sessao.definirOuvinteTelaFim(this::atualizarEstadoLan);
             atualizarEstadoLan();
+        }
+
+        String erroPersistencia = RepositorioDados.obterInstancia().getUltimoErro();
+        if (erroPersistencia != null) {
+            Label avisoErro = ComponentesInterface.rotulo(erroPersistencia, 11, FontWeight.BOLD, "subtitulo-derrota");
+            avisoErro.setWrapText(true);
+            avisoErro.setMaxWidth(440);
+            painel.getChildren().add(avisoErro);
         }
 
         raiz = new StackPane(

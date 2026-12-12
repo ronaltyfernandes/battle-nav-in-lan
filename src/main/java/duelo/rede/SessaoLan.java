@@ -243,9 +243,7 @@ public final class SessaoLan implements OuvinteEventoJogo {
                 verificarInicioRevancheNoHost();
             } else if (!host && msg instanceof IniciarPartida inicio) {
                 ConfiguracoesPartida cfg = ConfiguracoesPartida.obterInstancia();
-                cfg.setModeloJogador(inicio.modeloJogadorLocal());
-                cfg.setModeloInimigo(inicio.modeloAdversario());
-                cfg.setFase(inicio.fase());
+                cfg.aplicarDaRede(inicio.modeloJogadorLocal(), inicio.modeloAdversario(), inicio.fase());
                 if (acaoIniciarNovaPartida != null) {
                     acaoIniciarNovaPartida.run();
                     return;

@@ -8,6 +8,7 @@ import duelo.configuracao.Dificuldade;
 import duelo.configuracao.Fase;
 import duelo.configuracao.ModeloNave;
 import duelo.modelo.ClasseNave;
+import duelo.persistencia.RepositorioDados;
 import duelo.rede.SessaoLan;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -95,6 +96,9 @@ public class TelaMenu {
         Label dicaManual = ComponentesInterface.rotulo("[F1] MANUAL DE VOO", 11, FontWeight.BOLD, "dica-guerra");
         dicaManual.setCursor(Cursor.HAND);
         dicaManual.setOnMouseClicked(evento -> GerenciadorTelas.obterInstancia().mostrarControles());
+        Label dicaHistorico = ComponentesInterface.rotulo("[H] HISTÓRICO", 11, FontWeight.BOLD, "dica-guerra");
+        dicaHistorico.setCursor(Cursor.HAND);
+        dicaHistorico.setOnMouseClicked(evento -> GerenciadorTelas.obterInstancia().mostrarHistorico());
         Region espacoRodape = new Region();
         HBox.setHgrow(espacoRodape, Priority.ALWAYS);
         Label dicaDecolar = ComponentesInterface.rotulo("[ENTER] DECOLAR", 11, FontWeight.BOLD, "dica-guerra");
@@ -109,10 +113,19 @@ public class TelaMenu {
         Region espacoRodapeDireita = new Region();
         HBox.setHgrow(espacoRodapeDireita, Priority.ALWAYS);
 
-        HBox barraRodape = new HBox(dicaManual, espacoRodape, dicaSom, espacoRodapeDireita, dicaDecolar);
+        HBox barraRodape = new HBox(14, dicaManual, dicaHistorico, espacoRodape, dicaSom, espacoRodapeDireita, dicaDecolar);
         barraRodape.setAlignment(Pos.CENTER_LEFT);
         barraRodape.setPadding(new Insets(8, 22, 12, 22));
         barraRodape.getStyleClass().add("barra-rodape-menu");
+
+        String erroPersistencia = RepositorioDados.obterInstancia().getUltimoErro();
+        if (erroPersistencia != null) {
+            Label avisoErro = ComponentesInterface.rotulo(erroPersistencia, 11, FontWeight.BOLD, "subtitulo-derrota");
+            avisoErro.setWrapText(true);
+            avisoErro.setMaxWidth(560);
+            avisoErro.setAlignment(Pos.CENTER);
+            centro.getChildren().add(avisoErro);
+        }
 
         BorderPane layout = new BorderPane();
         layout.setTop(barraTopo);

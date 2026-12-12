@@ -1,5 +1,8 @@
 package duelo.configuracao;
 
+import duelo.persistencia.RepositorioDados;
+
+import java.util.Properties;
 import java.util.Random;
 
 /** Opções selecionadas no menu e compartilhadas com a partida. */
@@ -17,6 +20,44 @@ public final class ConfiguracoesPartida {
     private String nomeAdversario = "HOSTIL";
 
     private ConfiguracoesPartida() {
+        carregarPreferencias();
+    }
+
+    private void carregarPreferencias() {
+        Properties props = RepositorioDados.obterInstancia().carregarPreferencias();
+        String nomeSalvo = props.getProperty("nomePiloto");
+        if (nomeSalvo != null && !nomeSalvo.isBlank()) {
+            String limpo = nomeSalvo.trim().toUpperCase();
+            this.nomePiloto = limpo.length() > 16 ? limpo.substring(0, 16) : limpo;
+        }
+        String modeloSalvo = props.getProperty("modeloJogador");
+        if (modeloSalvo != null) {
+            try {
+                this.modeloJogador = ModeloNave.valueOf(modeloSalvo.trim());
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        String dificuldadeSalva = props.getProperty("dificuldade");
+        if (dificuldadeSalva != null) {
+            try {
+                this.dificuldade = Dificuldade.valueOf(dificuldadeSalva.trim());
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        String faseSalva = props.getProperty("fase");
+        if (faseSalva != null) {
+            try {
+                this.fase = Fase.valueOf(faseSalva.trim());
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        if (this.modeloInimigo == this.modeloJogador) {
+            sortearModeloInimigo();
+        }
+    }
+
+    private void salvarPreferencias() {
+        RepositorioDados.obterInstancia().salvarPreferencias(nomePiloto, modeloJogador, dificuldade, fase);
     }
 
     public static synchronized ConfiguracoesPartida obterInstancia() {
@@ -31,7 +72,10 @@ public final class ConfiguracoesPartida {
     }
 
     public void setDificuldade(Dificuldade dificuldade) {
-        this.dificuldade = dificuldade;
+        if (dificuldade != null) {
+            this.dificuldade = dificuldade;
+            salvarPreferencias();
+        }
     }
 
     public Fase getFase() {
@@ -40,6 +84,7 @@ public final class ConfiguracoesPartida {
 
     public void setFase(Fase fase) {
         this.fase = fase != null ? fase : Fase.TERRENO;
+        salvarPreferencias();
     }
 
     public ModoJogo getModoJogo() {
@@ -58,6 +103,7 @@ public final class ConfiguracoesPartida {
         if (nomePiloto != null && !nomePiloto.isBlank()) {
             String limpo = nomePiloto.trim().toUpperCase();
             this.nomePiloto = limpo.length() > 16 ? limpo.substring(0, 16) : limpo;
+            salvarPreferencias();
         }
     }
 
@@ -79,9 +125,25 @@ public final class ConfiguracoesPartida {
     }
 
     public void setModeloJogador(ModeloNave modeloJogador) {
-        this.modeloJogador = modeloJogador;
-        if (!modoJogo.ehLan() && this.modeloInimigo == modeloJogador) {
-            sortearModeloInimigo();
+        if (modeloJogador != null) {
+            this.modeloJogador = modeloJogador;
+            if (!modoJogo.ehLan() && this.modeloInimigo == modeloJogador) {
+                sortearModeloInimigo();
+            }
+            salvarPreferencias();
+        }
+    }
+
+    /** Aplica modelo e fase recebidos do Host LAN sem sobrescrever as preferências locais salvas. */
+    public void aplicarDaRede(ModeloNave modeloJogador, ModeloNave modeloInimigo, Fase fase) {
+        if (modeloJogador != null) {
+            this.modeloJogador = modeloJogador;
+        }
+        if (modeloInimigo != null) {
+            this.modeloInimigo = modeloInimigo;
+        }
+        if (fase != null) {
+            this.fase = fase;
         }
     }
 

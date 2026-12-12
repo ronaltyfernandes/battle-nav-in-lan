@@ -2,13 +2,18 @@ package duelo.visao;
 
 import duelo.audio.GerenciadorAudio;
 import duelo.configuracao.ConfiguracaoJogo;
+import duelo.configuracao.ConfiguracoesPartida;
 import duelo.eventos.BarramentoEventos;
 import duelo.eventos.EventoJogo;
 import duelo.eventos.OuvinteEventoJogo;
 import duelo.eventos.TipoEventoJogo;
+import duelo.modelo.Lado;
+import duelo.nucleo.EstatisticasPartida;
 import duelo.nucleo.GerenciadorEntrada;
 import duelo.nucleo.MotorJogo;
 import duelo.nucleo.Mundo;
+import duelo.persistencia.RegistroPartida;
+import duelo.persistencia.RepositorioDados;
 import duelo.rede.SessaoLan;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
@@ -22,19 +27,21 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
-/**
- * Alterna entre as telas da aplicação dentro de uma única Scene escalável (720x680)
- * e trata os atalhos globais de navegação.
- */
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public final class GerenciadorTelas implements OuvinteEventoJogo {
 
     private enum EstadoTela {
         MENU,
         CONTROLES,
+        HISTORICO,
         LOBBY_LAN,
         JOGANDO,
         FIM_DE_JOGO
     }
+
+    private static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private static final double LARGURA = ConfiguracaoJogo.LARGURA_JANELA;
     private static final double ALTURA = ConfiguracaoJogo.ALTURA_JANELA;
@@ -100,13 +107,16 @@ public final class GerenciadorTelas implements OuvinteEventoJogo {
                 if (tecla == KeyCode.F1) {
                     mostrarControles();
                     evento.consume();
+                } else if (tecla == KeyCode.H) {
+                    mostrarHistorico();
+                    evento.consume();
                 } else if (tecla == KeyCode.ENTER) {
                     SessaoLan.encerrarAtual("Iniciando missão solo.");
                     iniciarPartida();
                     evento.consume();
                 }
             }
-            case CONTROLES -> {
+            case CONTROLES, HISTORICO -> {
                 if (tecla == KeyCode.ESCAPE || tecla == KeyCode.ENTER) {
                     mostrarMenu();
                     evento.consume();
@@ -153,6 +163,12 @@ public final class GerenciadorTelas implements OuvinteEventoJogo {
         definirConteudo(new TelaControles().getRaiz());
     }
 
+    public void mostrarHistorico() {
+        encerrarTelaLobby();
+        telaAtual = EstadoTela.HISTORICO;
+        definirConteudo(new TelaHistorico().getRaiz());
+    }
+
     public void mostrarLobbyLan() {
         MotorJogo.obterInstancia().parar();
         encerrarTelaLobby();
@@ -179,9 +195,34 @@ public final class GerenciadorTelas implements OuvinteEventoJogo {
     public void aoOcorrerEvento(EventoJogo evento) {
         if (evento.getTipo() == TipoEventoJogo.FIM_DE_JOGO) {
             encerrarTelaJogo();
+            registrarPartidaNoHistorico(evento.getVencedor(), evento.getEstatisticas());
             telaAtual = EstadoTela.FIM_DE_JOGO;
             definirConteudo(new TelaFimDeJogo(evento.getVencedor(), evento.getEstatisticas()).getRaiz());
         }
+    }
+
+    private void registrarPartidaNoHistorico(Lado vencedor, EstatisticasPartida estatisticas) {
+        if (estatisticas == null) {
+            return;
+        }
+        ConfiguracoesPartida cfg = ConfiguracoesPartida.obterInstancia();
+        boolean modoLan = SessaoLan.obterAtual() != null;
+        String adversario = modoLan
+                ? cfg.getNomeAdversario()
+                : cfg.getDificuldade().getRotulo().toUpperCase();
+        RegistroPartida registro = new RegistroPartida(
+                LocalDateTime.now().format(FORMATO_DATA_HORA),
+                modoLan ? "LAN" : "SOLO",
+                cfg.getFase(),
+                adversario,
+                cfg.getModeloJogador(),
+                cfg.getModeloInimigo(),
+                vencedor == Lado.JOGADOR,
+                (int) Math.round(estatisticas.getDuracao()),
+                estatisticas.getDisparos(Lado.JOGADOR),
+                estatisticas.getAcertos(Lado.JOGADOR),
+                estatisticas.getVidaRestanteJogador());
+        RepositorioDados.obterInstancia().registrarPartida(registro);
     }
 
     private void definirConteudo(Parent conteudo) {

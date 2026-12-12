@@ -32,7 +32,15 @@ Também é possível rodar pela aba **Maven** do IntelliJ em `Plugins > javafx >
 mvn javafx:run
 ```
 
-### Gerando e executando o `.jar`
+### Executando ou gerando o `.jar`
+
+O fat JAR pronto para execução já está na raiz do repositório (`duelo-oculto-lan-1.0.jar`, ao lado da pasta `dados/`):
+
+```bash
+java --enable-native-access=ALL-UNNAMED -jar duelo-oculto-lan-1.0.jar
+```
+
+Para recompilar e empacotar novamente:
 
 ```bash
 mvn clean package
@@ -53,6 +61,7 @@ java --enable-native-access=ALL-UNNAMED -jar target/duelo-oculto-lan-1.0.jar
 | P / ESC | pausar e retomar partida |
 | ENTER | iniciar no menu ou confirmar ação |
 | F1 (no menu) | abrir tela de comandos e regras |
+| H (no menu) | abrir histórico de missões persistido |
 | M | ligar ou desligar o som |
 
 - Cada aeronave possui **8 pontos de blindagem**.
@@ -81,7 +90,7 @@ No JavaFX, toda atualização de interface gráfica e o laço de simulação da 
 
 ### 1. Protocolo e Serialização (`ProtocoloLan`)
 
-Todas as mensagens da sessão implementam `MensagemLan` e são serializadas em formato binário pelo **Kryo** (registradas em `ProtocoloLan.registrar`), utilizando a **versão 2** do protocolo:
+Todas as mensagens da sessão implementam `MensagemLan` e são serializadas em formato binário pelo **Kryo** (registradas em `ProtocoloLan.registrar`), utilizando a **versão 3** do protocolo:
 
 | Parâmetro | Valor | Finalidade |
 |---|---|---|
@@ -121,11 +130,20 @@ A ponte entre a fila `recebidas` da `ConexaoLan` e o estado do jogo acontece sem
 
 *(Complementarmente, o áudio em `GerenciadorAudio` também utiliza uma thread daemon própria via `SingleThreadExecutor`, chamada `audio-duelo`, para disparar os clipes `javax.sound.sampled` sem interferir no tempo de quadro do JavaFX nem na rede.)*
 
+## Persistência de Dados
+
+O sistema persiste automaticamente dados entre execuções na pasta `dados/` (já pré-populada no repositório e também incluída no `.jar` para criação automática caso executada em outro diretório):
+
+- `dados/preferencias.properties`: salva nome do piloto, aeronave escolhida, dificuldade da IA e cenário/fase selecionado.
+- `dados/historico_partidas.csv`: registra todas as partidas concluídas (modo, fase, adversário, naves, resultado, duração, disparos, acertos e blindagem restante), exibidas na tela **Registro de Missões** (`[H]` no menu).
+- Falhas de leitura ou escrita são tratadas e exibidas como avisos amigáveis na interface gráfica.
+
 ## Organização dos pacotes
 
 - `duelo.modelo`: entidades e estado do domínio (`Nave`, `Projetil`, `ClasseNave`, `TipoDisparo`, `Lado`, `ObservadorNave`).
 - `duelo.nucleo`: laço de quadros (`MotorJogo`), regras e colisões da arena (`Mundo`), captura de entrada (`GerenciadorEntrada`) e estatísticas.
 - `duelo.controle`: controladores de nave para jogador local e IA.
 - `duelo.eventos`: barramento de eventos para desacoplar mundo, áudio, interface e rede.
+- `duelo.persistencia`: repositório de arquivos e modelo de registro de partidas (`RepositorioDados`, `RegistroPartida`).
 - `duelo.rede`: descoberta LAN via KryoNet (`DescobertaLan`), protocolo e registro Kryo (`ProtocoloLan`), wrapper da conexão TCP (`ConexaoLan`), controlador remoto (`ControladorRemoto`), espelhamento (`EspelhoArena`) e coordenação da sessão (`SessaoLan`).
 - `duelo.visao` e `duelo.audio`: telas JavaFX, renderização baseada em sprites/imagens e gerenciador de som.

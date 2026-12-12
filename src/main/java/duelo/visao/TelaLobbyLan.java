@@ -425,7 +425,7 @@ public class TelaLobbyLan {
                         conexao.desconectar("Cliente saiu do lobby.");
                         return;
                     }
-                    ConfiguracoesPartida.obterInstancia().setFase(bv.fase());
+                    ConfiguracoesPartida.obterInstancia().aplicarDaRede(modeloCliente, bv.modeloHost(), bv.fase());
                     SessaoLan sessao = new SessaoLan(false, conexao, bv.nomeHost(), modeloCliente, bv.modeloHost());
                     SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
                     GerenciadorTelas.obterInstancia().iniciarPartida();
