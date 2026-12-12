@@ -245,6 +245,7 @@ public final class SessaoLan implements OuvinteEventoJogo {
                 ConfiguracoesPartida cfg = ConfiguracoesPartida.obterInstancia();
                 cfg.setModeloJogador(inicio.modeloJogadorLocal());
                 cfg.setModeloInimigo(inicio.modeloAdversario());
+                cfg.setFase(inicio.fase());
                 if (acaoIniciarNovaPartida != null) {
                     acaoIniciarNovaPartida.run();
                     return;
@@ -256,7 +257,7 @@ public final class SessaoLan implements OuvinteEventoJogo {
     private void verificarInicioRevancheNoHost() {
         if (host && revancheLocal && revancheRemota && conexao.estaAtiva()) {
             ConfiguracoesPartida cfg = ConfiguracoesPartida.obterInstancia();
-            conexao.enviar(new IniciarPartida(cfg.getModeloInimigo(), cfg.getModeloJogador()));
+            conexao.enviar(new IniciarPartida(cfg.getModeloInimigo(), cfg.getModeloJogador(), cfg.getFase()));
             if (acaoIniciarNovaPartida != null) {
                 acaoIniciarNovaPartida.run();
             }

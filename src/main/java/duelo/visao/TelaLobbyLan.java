@@ -245,13 +245,15 @@ public class TelaLobbyLan {
                     }
                     if (ola.versao() != ProtocoloLan.VERSAO) {
                         c.sendTCP(new BemVindo(false,
-                                "Versão incompatível do protocolo LAN.", nomeHost, modeloHost));
+                                "Versão incompatível do protocolo LAN.", nomeHost, modeloHost,
+                                ConfiguracoesPartida.obterInstancia().getFase()));
                         c.close();
                         clienteAceito.set(false);
                         return;
                     }
 
-                    c.sendTCP(new BemVindo(true, "Conexão estabelecida.", nomeHost, modeloHost));
+                    c.sendTCP(new BemVindo(true, "Conexão estabelecida.", nomeHost, modeloHost,
+                            ConfiguracoesPartida.obterInstancia().getFase()));
                     server.removeListener(this);
                     hospedando = false;
                     servidorHost = null;
@@ -423,6 +425,7 @@ public class TelaLobbyLan {
                         conexao.desconectar("Cliente saiu do lobby.");
                         return;
                     }
+                    ConfiguracoesPartida.obterInstancia().setFase(bv.fase());
                     SessaoLan sessao = new SessaoLan(false, conexao, bv.nomeHost(), modeloCliente, bv.modeloHost());
                     SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
                     GerenciadorTelas.obterInstancia().iniciarPartida();

@@ -2,6 +2,7 @@ package duelo.visao;
 
 import duelo.configuracao.ConfiguracaoJogo;
 import duelo.configuracao.ConfiguracoesPartida;
+import duelo.configuracao.Fase;
 import duelo.configuracao.ModeloNave;
 import duelo.modelo.Lado;
 import duelo.modelo.Nave;
@@ -16,6 +17,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Renderiza o mapa rolante, as nuvens, as naves e os projéteis da partida.
  */
@@ -28,17 +32,13 @@ public class Renderizador {
     private static final double ALTURA = ConfiguracaoJogo.ALTURA_ARENA;
     private static final double CENTRO = ConfiguracaoJogo.Y_LINHA_CENTRAL;
 
-    private static final double ESCALA_MAPA = 2.0;
     private static final double VELOCIDADE_MAPA_BASE = 76.0;
     private static final double FATOR_PARALAXE_NUVENS = 1.52;
 
     // Imagens do cenário e HUD da arena
     private static final Image IMAGEM_MOLDURA_EXTERNA =
             ComponentesInterface.carregarImagem("/duelo/sprites/fundo_externo.png");
-    private static final Image IMAGEM_MAPA_TERRENO =
-            ComponentesInterface.carregarImagem("/duelo/sprites/mapa_terreno.png");
-    private static final Image IMAGEM_MAPA_NUVENS =
-            ComponentesInterface.carregarImagem("/duelo/sprites/mapa_nuvens.png");
+    private static final Map<String, Image> CACHE_CENARIO = new HashMap<>();
     private static final Image IMAGEM_ARENA_SOBREPOSICAO =
             ComponentesInterface.carregarImagem("/duelo/sprites/arena_sobreposicao.png");
 
@@ -122,8 +122,9 @@ public class Renderizador {
         contexto.clip();
         contexto.setImageSmoothing(false);
 
-        desenharCamadaRolante(IMAGEM_MAPA_TERRENO, distanciaVoo);
-        desenharCamadaRolante(IMAGEM_MAPA_NUVENS, distanciaVoo * FATOR_PARALAXE_NUVENS);
+        Fase fase = ConfiguracoesPartida.obterInstancia().getFase();
+        desenharCamadaRolante(obterImagemCenario(fase.getCaminhoTerreno()), distanciaVoo);
+        desenharCamadaRolante(obterImagemCenario(fase.getCaminhoNuvens()), distanciaVoo * FATOR_PARALAXE_NUVENS);
 
         if (IMAGEM_ARENA_SOBREPOSICAO != null && !IMAGEM_ARENA_SOBREPOSICAO.isError()) {
             contexto.drawImage(IMAGEM_ARENA_SOBREPOSICAO, 0, 0, LARGURA, ALTURA);
@@ -131,11 +132,22 @@ public class Renderizador {
         contexto.restore();
     }
 
+    private static Image obterImagemCenario(String caminho) {
+        if (caminho == null) {
+            return null;
+        }
+        return CACHE_CENARIO.computeIfAbsent(caminho, ComponentesInterface::carregarImagem);
+    }
+
     private void desenharCamadaRolante(Image imagem, double deslocamento) {
         if (imagem == null || imagem.isError()) {
             return;
         }
-        double alturaImagem = imagem.getHeight() * ESCALA_MAPA;
+        double larguraImagem = imagem.getWidth();
+        if (larguraImagem <= 0) {
+            return;
+        }
+        double alturaImagem = imagem.getHeight() * (LARGURA / larguraImagem);
         if (alturaImagem <= 0) {
             return;
         }

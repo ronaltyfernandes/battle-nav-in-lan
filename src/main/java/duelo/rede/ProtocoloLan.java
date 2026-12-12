@@ -1,6 +1,7 @@
 package duelo.rede;
 
 import com.esotericsoftware.kryo.Kryo;
+import duelo.configuracao.Fase;
 import duelo.configuracao.ModeloNave;
 import duelo.eventos.TipoEventoJogo;
 import duelo.modelo.Lado;
@@ -14,7 +15,7 @@ import java.util.List;
  */
 public final class ProtocoloLan {
 
-    public static final int VERSAO = 2;
+    public static final int VERSAO = 3;
     public static final int PORTA_TCP_PADRAO = 45454;
     public static final int PORTA_UDP_DESCOBERTA = 45455;
     public static final int TIMEOUT_CONEXAO_MS = 3500;
@@ -29,6 +30,7 @@ public final class ProtocoloLan {
     /** Registra todas as classes e enums do protocolo no Kryo de um Server ou Client. */
     public static void registrar(Kryo kryo) {
         kryo.register(ArrayList.class);
+        kryo.register(Fase.class);
         kryo.register(ModeloNave.class);
         kryo.register(Lado.class);
         kryo.register(TipoDisparo.class);
@@ -78,38 +80,44 @@ public final class ProtocoloLan {
         private String mensagem;
         private String nomeHost;
         private ModeloNave modeloHost;
+        private Fase fase;
 
         public BemVindo() {
         }
 
-        public BemVindo(boolean aceito, String mensagem, String nomeHost, ModeloNave modeloHost) {
+        public BemVindo(boolean aceito, String mensagem, String nomeHost, ModeloNave modeloHost, Fase fase) {
             this.aceito = aceito;
             this.mensagem = mensagem;
             this.nomeHost = nomeHost;
             this.modeloHost = modeloHost;
+            this.fase = fase;
         }
 
         public boolean aceito() { return aceito; }
         public String mensagem() { return mensagem; }
         public String nomeHost() { return nomeHost; }
         public ModeloNave modeloHost() { return modeloHost; }
+        public Fase fase() { return fase; }
     }
 
     /** Ordem do Host para iniciar (ou reiniciar em revanche) a partida. */
     public static final class IniciarPartida implements MensagemLan {
         private ModeloNave modeloJogadorLocal;
         private ModeloNave modeloAdversario;
+        private Fase fase;
 
         public IniciarPartida() {
         }
 
-        public IniciarPartida(ModeloNave modeloJogadorLocal, ModeloNave modeloAdversario) {
+        public IniciarPartida(ModeloNave modeloJogadorLocal, ModeloNave modeloAdversario, Fase fase) {
             this.modeloJogadorLocal = modeloJogadorLocal;
             this.modeloAdversario = modeloAdversario;
+            this.fase = fase;
         }
 
         public ModeloNave modeloJogadorLocal() { return modeloJogadorLocal; }
         public ModeloNave modeloAdversario() { return modeloAdversario; }
+        public Fase fase() { return fase; }
     }
 
     /** Intenções de controle do Cliente em coordenadas locais do próprio Cliente. */

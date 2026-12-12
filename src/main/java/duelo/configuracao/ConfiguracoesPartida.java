@@ -9,6 +9,7 @@ public final class ConfiguracoesPartida {
 
     private final Random aleatorio = new Random();
     private Dificuldade dificuldade = Dificuldade.NORMAL;
+    private Fase fase = Fase.TERRENO;
     private ModoJogo modoJogo = ModoJogo.SINGLEPLAYER_IA;
     private ModeloNave modeloJogador = ModeloNave.J35RP;
     private ModeloNave modeloInimigo = ModeloNave.J39RE;
@@ -31,6 +32,14 @@ public final class ConfiguracoesPartida {
 
     public void setDificuldade(Dificuldade dificuldade) {
         this.dificuldade = dificuldade;
+    }
+
+    public Fase getFase() {
+        return fase;
+    }
+
+    public void setFase(Fase fase) {
+        this.fase = fase != null ? fase : Fase.TERRENO;
     }
 
     public ModoJogo getModoJogo() {

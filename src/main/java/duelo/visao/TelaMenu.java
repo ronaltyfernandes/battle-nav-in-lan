@@ -5,6 +5,7 @@ import duelo.audio.Som;
 import duelo.configuracao.ConfiguracaoJogo;
 import duelo.configuracao.ConfiguracoesPartida;
 import duelo.configuracao.Dificuldade;
+import duelo.configuracao.Fase;
 import duelo.configuracao.ModeloNave;
 import duelo.modelo.ClasseNave;
 import duelo.rede.SessaoLan;
@@ -72,6 +73,9 @@ public class TelaMenu {
         Button botaoSair = ComponentesInterface.botaoSecundario("ENCERRAR", Platform::exit);
         botaoSair.setMaxWidth(320);
 
+        HBox seletoresPartida = new HBox(24, criarSeletorDificuldade(), criarSeletorFase());
+        seletoresPartida.setAlignment(Pos.CENTER);
+
         VBox centro = new VBox(9,
                 operacao,
                 titulo,
@@ -81,7 +85,7 @@ public class TelaMenu {
                 botaoJogar,
                 envoltorioOnline,
                 criarSeletorNave(),
-                criarSeletorDificuldade(),
+                seletoresPartida,
                 ComponentesInterface.espacador(2),
                 botaoSair);
         centro.setAlignment(Pos.CENTER);
@@ -224,6 +228,36 @@ public class TelaMenu {
                 anterior.setSelected(true);
             } else {
                 configuracoes.setDificuldade((Dificuldade) selecionado.getUserData());
+                GerenciadorAudio.obterInstancia().tocar(Som.SELECAO);
+            }
+        });
+
+        VBox caixa = new VBox(5, rotulo, opcoes);
+        caixa.setAlignment(Pos.CENTER);
+        return caixa;
+    }
+
+    private VBox criarSeletorFase() {
+        Label rotulo = ComponentesInterface.rotulo("CENÁRIO DE COMBATE", 11, FontWeight.BOLD, "rotulo-secao");
+        ToggleGroup grupo = new ToggleGroup();
+        HBox opcoes = new HBox(6);
+        opcoes.setAlignment(Pos.CENTER);
+        ConfiguracoesPartida configuracoes = ConfiguracoesPartida.obterInstancia();
+
+        for (Fase fase : Fase.values()) {
+            ToggleButton botao = new ToggleButton(fase.getRotulo().toUpperCase());
+            botao.setFont(ComponentesInterface.fonteMono(11, FontWeight.BOLD));
+            botao.getStyleClass().add("botao-opcao");
+            botao.setToggleGroup(grupo);
+            botao.setUserData(fase);
+            botao.setSelected(fase == configuracoes.getFase());
+            opcoes.getChildren().add(botao);
+        }
+        grupo.selectedToggleProperty().addListener((observavel, anterior, selecionado) -> {
+            if (selecionado == null) {
+                anterior.setSelected(true);
+            } else {
+                configuracoes.setFase((Fase) selecionado.getUserData());
                 GerenciadorAudio.obterInstancia().tocar(Som.SELECAO);
             }
         });

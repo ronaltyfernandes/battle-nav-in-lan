@@ -2,6 +2,12 @@
 
 Jogo de combate aéreo tático por radar desenvolvido em **Java 17 + JavaFX 21 + Maven**, com modo solo contra IA e multiplayer 1v1 em rede local (LAN) usando **KryoNet**.
 
+## Screenshots
+
+| Combate na Arena | Lobby LAN | Tela de Fim de Jogo |
+|---|---|---|
+| ![Gameplay](screenShots/gameplay-POO.PNG) | ![Lobby LAN](screenShots/tela-lan-POO.PNG) | ![Tela Abatido](screenShots/tela%20abatido.PNG) |
+
 ## Requisitos
 
 - **JDK 17 ou superior**
