@@ -1,0 +1,302 @@
+/* Estilos gerais da interface JavaFX */
+
+.raiz-aplicacao {
+    -fx-background-color: #0f130e;
+}
+
+.tela {
+    -fx-background-color: #121712;
+}
+
+/* Textos e titulos */
+.titulo-guerra {
+    -fx-text-fill: #edf5e6;
+}
+
+.etiqueta-operacao {
+    -fx-text-fill: #c88f28;
+}
+
+.cabecalho-guerra {
+    -fx-text-fill: #edf5e6;
+}
+
+.subtitulo-guerra {
+    -fx-text-fill: #9eb595;
+}
+
+.dica-guerra {
+    -fx-text-fill: #8fa684;
+}
+
+.rotulo-secao {
+    -fx-text-fill: #9eb595;
+}
+
+.texto-corpo {
+    -fx-text-fill: #e4ede0;
+}
+
+.texto-tecla {
+    -fx-text-fill: #c88f28;
+}
+
+.selo-confidencial {
+    -fx-background-color: #2a1c19;
+    -fx-border-color: #a8473a;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #e07a6c;
+    -fx-padding: 2 8 2 8;
+}
+
+.selo-confirmado {
+    -fx-background-color: #1d2a19;
+    -fx-border-color: #5b8c4a;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #9ec48e;
+    -fx-padding: 2 8 2 8;
+}
+
+.barra-topo-menu {
+    -fx-border-color: transparent transparent #3b4936 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.barra-rodape-menu {
+    -fx-border-color: #3b4936 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.vitoria {
+    -fx-text-fill: #88b874;
+}
+
+.subtitulo-vitoria {
+    -fx-text-fill: #c88f28;
+}
+
+.derrota {
+    -fx-text-fill: #d4554a;
+}
+
+.subtitulo-derrota {
+    -fx-text-fill: #de8376;
+}
+
+/* Paineis modais */
+.painel-guerra {
+    -fx-background-color: #141a13;
+    -fx-background-radius: 0;
+    -fx-border-color: #5d6e56;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+}
+
+.painel-guerra-vitoria {
+    -fx-border-color: #5b8c4a;
+}
+
+.painel-guerra-derrota {
+    -fx-border-color: #a8473a;
+}
+
+/* Botoes */
+.botao-principal-guerra {
+    -fx-background-color: #2b3a24;
+    -fx-text-fill: #edf5e6;
+    -fx-background-radius: 0;
+    -fx-border-color: #5f8c4e;
+    -fx-border-radius: 0;
+    -fx-border-width: 2;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.botao-principal-guerra:hover,
+.botao-principal-guerra:focused {
+    -fx-background-color: #374a2e;
+    -fx-border-color: #7da86c;
+    -fx-text-fill: #ffffff;
+}
+
+.botao-principal-guerra:pressed {
+    -fx-background-color: #202d1b;
+}
+
+.botao-secundario-guerra {
+    -fx-background-color: #1f251e;
+    -fx-text-fill: #d7e2cf;
+    -fx-background-radius: 0;
+    -fx-border-color: #5d6e56;
+    -fx-border-radius: 0;
+    -fx-border-width: 2;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.botao-secundario-guerra:hover,
+.botao-secundario-guerra:focused {
+    -fx-background-color: #2c3429;
+    -fx-border-color: #c88f28;
+    -fx-text-fill: #fff6dc;
+}
+
+.botao-secundario-guerra:pressed {
+    -fx-background-color: #181d17;
+}
+
+.botao-secundario-guerra:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+/* Seletores de dificuldade e hangar */
+.botao-opcao {
+    -fx-background-color: #181e16;
+    -fx-text-fill: #b5c4ae;
+    -fx-background-radius: 0;
+    -fx-border-color: #495744;
+    -fx-border-radius: 0;
+    -fx-border-width: 2;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.botao-opcao:hover {
+    -fx-background-color: #283025;
+    -fx-border-color: #8fa684;
+    -fx-text-fill: #edf5e6;
+}
+
+.botao-opcao:selected {
+    -fx-background-color: #2b3a24;
+    -fx-text-fill: #f5e8bc;
+    -fx-border-color: #c88f28;
+}
+
+.botao-nave {
+    -fx-background-color: #181e16;
+    -fx-text-fill: #b5c4ae;
+    -fx-background-radius: 0;
+    -fx-border-color: #495744;
+    -fx-border-radius: 0;
+    -fx-border-width: 2;
+    -fx-padding: 5 5 4 5;
+    -fx-min-width: 62;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.botao-nave:hover {
+    -fx-background-color: #283025;
+    -fx-border-color: #8fa684;
+    -fx-text-fill: #edf5e6;
+}
+
+.botao-nave:selected {
+    -fx-background-color: #2b3a24;
+    -fx-text-fill: #f5e8bc;
+    -fx-border-color: #c88f28;
+}
+
+/* Linhas de informacao */
+.linha-controle {
+    -fx-background-color: #1b2219;
+    -fx-background-radius: 0;
+    -fx-border-color: #3c4a37;
+    -fx-border-radius: 0;
+    -fx-border-width: 1;
+}
+
+/* HUD da partida e pausa */
+.painel-status {
+    -fx-background-color: #141913;
+}
+
+.painel-inimigo {
+    -fx-border-color: transparent transparent #a8473a transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.painel-jogador {
+    -fx-border-color: #5b8c4a transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+}
+
+.valor-painel {
+    -fx-text-fill: #edf5e6;
+}
+
+.cronometro-painel {
+    -fx-background-color: #1d241b;
+    -fx-border-color: #52624b;
+    -fx-border-width: 1.5;
+    -fx-padding: 3 10 3 10;
+    -fx-text-fill: #9ec48e;
+}
+
+.selo-painel {
+    -fx-text-fill: #b5c4ae;
+}
+
+.texto-painel-suave {
+    -fx-text-fill: #9eb595;
+}
+
+.status-radar {
+    -fx-text-fill: #c88f28;
+}
+
+.sobreposicao {
+    -fx-background-color: rgba(10, 13, 9, 0.82);
+}
+
+/* Campos e lista de salas LAN */
+.campo-guerra {
+    -fx-background-color: #151b14;
+    -fx-text-fill: #edf5e6;
+    -fx-prompt-text-fill: #677a60;
+    -fx-highlight-fill: #3d5434;
+    -fx-highlight-text-fill: #ffffff;
+    -fx-background-radius: 0;
+    -fx-border-color: #52624b;
+    -fx-border-radius: 0;
+    -fx-border-width: 1.5;
+    -fx-padding: 6 10 6 10;
+}
+
+.campo-guerra:focused {
+    -fx-border-color: #c88f28;
+    -fx-background-color: #1a2218;
+}
+
+.caixa-salas-lan {
+    -fx-background-color: #141a13;
+    -fx-border-color: #3c4a37;
+    -fx-border-width: 1.5;
+    -fx-padding: 6;
+}
+
+.botao-sala-lan {
+    -fx-background-color: #1c241a;
+    -fx-text-fill: #e4ede0;
+    -fx-background-radius: 0;
+    -fx-border-color: #495744;
+    -fx-border-radius: 0;
+    -fx-border-width: 1;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.botao-sala-lan:hover,
+.botao-sala-lan:focused {
+    -fx-background-color: #2b3826;
+    -fx-border-color: #5f8c4e;
+    -fx-text-fill: #ffffff;
+}
