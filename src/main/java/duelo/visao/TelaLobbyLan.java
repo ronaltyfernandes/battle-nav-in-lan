@@ -235,36 +235,42 @@ public class TelaLobbyLan {
         server.addListener(new Listener() {
             @Override
             public void received(Connection c, Object objeto) {
-                if (!hospedando || encerrada.get() || !(objeto instanceof Ola ola)) {
-                    return;
-                }
-                if (!clienteAceito.compareAndSet(false, true)) {
-                    c.close();
-                    return;
-                }
-                if (ola.versao() != ProtocoloLan.VERSAO) {
-                    c.sendTCP(new BemVindo(false,
-                            "Versão incompatível do protocolo LAN.", nomeHost, modeloHost));
-                    c.close();
-                    clienteAceito.set(false);
-                    return;
-                }
-
-                c.sendTCP(new BemVindo(true, "Conexão estabelecida.", nomeHost, modeloHost));
-                server.removeListener(this);
-                hospedando = false;
-                servidorHost = null;
-                ConexaoLan conexao = new ConexaoLan(server, c);
-
-                Platform.runLater(() -> {
-                    if (encerrada.get()) {
-                        conexao.desconectar("Host saiu do lobby.");
+                try {
+                    if (!hospedando || encerrada.get() || !(objeto instanceof Ola ola)) {
                         return;
                     }
-                    SessaoLan sessao = new SessaoLan(true, conexao, ola.nomePiloto(), modeloHost, ola.modeloCliente());
-                    SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
-                    GerenciadorTelas.obterInstancia().iniciarPartida();
-                });
+                    if (!clienteAceito.compareAndSet(false, true)) {
+                        c.close();
+                        return;
+                    }
+                    if (ola.versao() != ProtocoloLan.VERSAO) {
+                        c.sendTCP(new BemVindo(false,
+                                "Versão incompatível do protocolo LAN.", nomeHost, modeloHost));
+                        c.close();
+                        clienteAceito.set(false);
+                        return;
+                    }
+
+                    c.sendTCP(new BemVindo(true, "Conexão estabelecida.", nomeHost, modeloHost));
+                    server.removeListener(this);
+                    hospedando = false;
+                    servidorHost = null;
+                    ConexaoLan conexao = new ConexaoLan(server, c);
+
+                    Platform.runLater(() -> {
+                        if (encerrada.get()) {
+                            conexao.desconectar("Host saiu do lobby.");
+                            return;
+                        }
+                        SessaoLan sessao = new SessaoLan(true, conexao, ola.nomePiloto(), modeloHost, ola.modeloCliente());
+                        SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
+                        GerenciadorTelas.obterInstancia().iniciarPartida();
+                    });
+                } catch (Throwable t){
+                    t.printStackTrace();
+                    c.close();
+                }
+
             }
         });
     }
@@ -385,14 +391,22 @@ public class TelaLobbyLan {
 
                 @Override
                 public void disconnected(Connection c) {
-                    futuroResposta.completeExceptionally(new IOException("Desconectado durante o handshake."));
+                    System.out.println("[HOST] desconectou: " + c);
+                    //futuroResposta.completeExceptionally(new IOException("Desconectado durante o handshake."));
                 }
             };
             client.addListener(listenerHandshake);
             client.start();
 
             try {
-                client.connect(ProtocoloLan.TIMEOUT_CONEXAO_MS, ip, porta);
+                try {
+                    // Host com UDP ligado: o cliente precisa registrar o UDP também
+                    client.connect(ProtocoloLan.TIMEOUT_CONEXAO_MS, ip, porta, ProtocoloLan.PORTA_UDP_DESCOBERTA);
+                } catch (IOException e) {
+                    // Host que caiu no fallback "só TCP" (porta UDP ocupada)
+                    client.connect(ProtocoloLan.TIMEOUT_CONEXAO_MS, ip, porta);
+                }
+                client.sendTCP(new Ola(ProtocoloLan.VERSAO, nomeCliente, modeloCliente));
                 client.sendTCP(new Ola(ProtocoloLan.VERSAO, nomeCliente, modeloCliente));
 
                 BemVindo bv = futuroResposta.get(ProtocoloLan.TIMEOUT_CONEXAO_MS, TimeUnit.MILLISECONDS);
@@ -413,9 +427,11 @@ public class TelaLobbyLan {
                     SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
                     GerenciadorTelas.obterInstancia().iniciarPartida();
                 });
-            } catch (Exception e) {
+            }  catch (Exception e) {
+                e.printStackTrace();
                 client.stop();
-                falharConexaoCliente("Falha ao conectar em " + ip + ":" + porta + " (verifique IP, sala e firewall).");
+                falharConexaoCliente("Falha ao conectar em " + ip + ":" + porta
+                        + " (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")");
             }
         }, "duelo-lan-conector-cliente");
         conector.setDaemon(true);

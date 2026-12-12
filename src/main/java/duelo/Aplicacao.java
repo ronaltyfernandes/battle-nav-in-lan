@@ -11,6 +11,7 @@ public class Aplicacao extends Application {
 
     @Override
     public void start(Stage palco) {
+        com.esotericsoftware.minlog.Log.set(com.esotericsoftware.minlog.Log.LEVEL_TRACE);
         palco.setTitle("Duelo Oculto - Operação Aérea");
         GerenciadorTelas gerenciadorTelas = GerenciadorTelas.obterInstancia();
         gerenciadorTelas.inicializar(palco);
