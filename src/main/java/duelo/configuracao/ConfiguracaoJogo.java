@@ -53,7 +53,7 @@ public final class ConfiguracaoJogo {
     public static final double RAIO_CARREGADO_MINIMO = 16;     // míssil nível 2
     public static final double RAIO_CARREGADO_MAXIMO = 36;     // míssil nível 8 (carga máxima)
     public static final double VELOCIDADE_CARREGADO = 713;
-    /** Multiplicador da largura da hitbox do m\u00edssil (perpendicular ao voo) em rela\u00e7\u00e3o ao raio. */
+    /** Multiplicador da largura da hitbox do míssil (perpendicular ao voo) em relação ao raio. */
     public static final double FATOR_LARGURA_HITBOX_CARREGADO = 1.6;
     public static final int DANO_CARREGADO_MINIMO = 2;
     public static final int DANO_CARREGADO_MAXIMO = VIDA_MAXIMA;

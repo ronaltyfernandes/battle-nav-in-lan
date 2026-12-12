@@ -35,19 +35,16 @@ public final class DesenhoNave {
     private DesenhoNave() {
     }
 
-    /** Retorna a imagem base 32x32 da sprite. */
     public static Image obterImagem(ModeloNave modelo) {
         return SPRITES_BASE.computeIfAbsent(modelo,
                 m -> ComponentesInterface.carregarImagem(m.getCaminhoRecurso()));
     }
 
-    /** Retorna um quadro 40x40 específico da folha de animação (usado também na prévia animada do Hangar). */
     public static Image obterQuadroAnimado(ModeloNave modelo, double inclinacao, double propulsao, double tempo) {
         Image quadro = obterQuadro(modelo, inclinacao, propulsao, tempo, ModoCor.NORMAL);
         return quadro != null ? quadro : obterImagem(modelo);
     }
 
-    /** Deslocamento longitudinal (em pixels da arena) do bico conforme o estado de propulsão atual. */
     public static double deslocamentoLongitudinalArena(double propulsao) {
         if (propulsao >= LIMIAR_PROPULSAO) {
             return 4.0;
@@ -58,14 +55,12 @@ public final class DesenhoNave {
         return 0.0;
     }
 
-    /** Desenha a nave animada conforme sua inclinação lateral, propulsão e tempo atual. */
     public static void desenhar(GraphicsContext contexto, Nave nave, ModeloNave modelo,
                                 double tempo, double opacidade, boolean esgotada) {
         desenhar(contexto, nave.getX(), nave.getY(), nave.getAnguloMira(), modelo,
                 nave.getInclinacaoVisual(), nave.getPropulsaoVisual(), tempo, opacidade, esgotada);
     }
 
-    /** Desenha a sprite da nave com parâmetros explícitos de inclinação (-1..1) e propulsão (-1..1). */
     public static void desenhar(GraphicsContext contexto, double x, double y, double angulo,
                                 ModeloNave modelo, double inclinacao, double propulsao,
                                 double tempo, double opacidade, boolean esgotada) {
@@ -83,7 +78,6 @@ public final class DesenhoNave {
         }
     }
 
-    /** Desenha a sprite de clarão branco correspondente ao quadro atual da nave ao receber impacto. */
     public static void desenharClarao(GraphicsContext contexto, Nave nave, ModeloNave modelo,
                                       double tempo, double opacidade) {
         double flutuacaoX = Math.sin(tempo * 3.4) * 1.1;

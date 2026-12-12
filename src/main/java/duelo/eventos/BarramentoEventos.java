@@ -27,7 +27,6 @@ public final class BarramentoEventos {
         return instancia;
     }
 
-    /** Inscreve o observador nos tipos de evento informados. */
     public void inscrever(OuvinteEventoJogo ouvinte, TipoEventoJogo... tipos) {
         for (TipoEventoJogo tipo : tipos) {
             List<OuvinteEventoJogo> lista = ouvintes.get(tipo);
@@ -37,14 +36,12 @@ public final class BarramentoEventos {
         }
     }
 
-    /** Remove o observador de todos os tipos de evento. */
     public void desinscrever(OuvinteEventoJogo ouvinte) {
         for (List<OuvinteEventoJogo> lista : ouvintes.values()) {
             lista.remove(ouvinte);
         }
     }
 
-    /** Notifica todos os observadores inscritos no tipo do evento. */
     public void publicar(EventoJogo evento) {
         for (OuvinteEventoJogo ouvinte : ouvintes.get(evento.getTipo())) {
             ouvinte.aoOcorrerEvento(evento);

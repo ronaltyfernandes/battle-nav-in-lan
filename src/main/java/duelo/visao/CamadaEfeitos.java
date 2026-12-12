@@ -18,8 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Camada de animações de combate reproduzidas exclusivamente a partir de folhas de sprites PNG
- * (explosões, impactos, clarão de boca do canhão, cortina de flares e trava de radar).
+ * Animações de combate na arena (explosões, impactos, flares e trava de radar).
  */
 public class CamadaEfeitos implements OuvinteEventoJogo {
 
@@ -156,7 +155,6 @@ public class CamadaEfeitos implements OuvinteEventoJogo {
         abstract void desenhar(GraphicsContext contexto, double tempo);
     }
 
-    /** Reproduz os quadros de uma folha de sprites horizontal do início ao fim da duração. */
     private static class AnimacaoSprite extends Efeito {
         private final Image folha;
         private final int totalQuadros;
@@ -192,7 +190,6 @@ public class CamadaEfeitos implements OuvinteEventoJogo {
         }
     }
 
-    /** Exibe a sprite do caça inimigo revelado acompanhada da sprite da mira "[ ALVO TRAVADO ]". */
     private static class VultoInimigo extends Efeito {
         private final double x;
         private final double y;

@@ -20,8 +20,7 @@ import java.util.List;
 import java.util.Properties;
 
 /**
- * Gerencia a persistência local de preferências do piloto e histórico de partidas
- * na pasta {@code dados/}, com cópia automática dos arquivos iniciais do JAR quando ausentes.
+ * Leitura e gravação das preferências do piloto e do histórico de partidas na pasta dados/.
  */
 public final class RepositorioDados {
 

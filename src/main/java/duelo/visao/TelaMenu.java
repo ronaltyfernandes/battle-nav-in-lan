@@ -43,7 +43,6 @@ public class TelaMenu {
     private final StackPane raiz;
 
     public TelaMenu() {
-        // Barra superior
         Label setor = ComponentesInterface.rotulo("SETOR AÉREO 04-BRAVO", 11, FontWeight.BOLD, "dica-guerra");
         Region espacoTopo = new Region();
         HBox.setHgrow(espacoTopo, Priority.ALWAYS);
@@ -53,7 +52,6 @@ public class TelaMenu {
         barraTopo.setPadding(new Insets(12, 22, 8, 22));
         barraTopo.getStyleClass().add("barra-topo-menu");
 
-        // Conteúdo central
         Label operacao = ComponentesInterface.rotulo("O P E R A Ç Ã O   A É R E A", 12, FontWeight.BOLD, "etiqueta-operacao");
         Label titulo = ComponentesInterface.rotulo("DUELO OCULTO", 40, FontWeight.BOLD, "titulo-guerra");
         Label subtitulo = ComponentesInterface.rotulo("COMBATE TÁTICO POR RADAR", 12, FontWeight.BOLD, "subtitulo-guerra");
@@ -92,7 +90,6 @@ public class TelaMenu {
         centro.setAlignment(Pos.CENTER);
         centro.setPadding(new Insets(8, 20, 8, 20));
 
-        // Barra inferior com atalhos
         Label dicaManual = ComponentesInterface.rotulo("[F1] MANUAL DE VOO", 11, FontWeight.BOLD, "dica-guerra");
         dicaManual.setCursor(Cursor.HAND);
         dicaManual.setOnMouseClicked(evento -> GerenciadorTelas.obterInstancia().mostrarControles());
@@ -195,7 +192,6 @@ public class TelaMenu {
         caixa.setAlignment(Pos.CENTER);
         VBox.setMargin(caixa, new Insets(4, 0, 2, 0));
 
-        // Anima as miniaturas no hangar (turbinas/luzes em todos e manobra demonstrativa no caça selecionado)
         double[] tempoMenu = {0};
         Timeline animacaoHangar = new Timeline(new KeyFrame(Duration.millis(80), ev -> {
             tempoMenu[0] += 0.08;

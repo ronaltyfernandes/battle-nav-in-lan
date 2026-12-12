@@ -63,7 +63,6 @@ public class TelaLobbyLan {
         Label etiqueta = ComponentesInterface.rotulo("COMUNICAÇÃO TÁTICA - REDE LOCAL", 11, FontWeight.BOLD, "etiqueta-operacao");
         Label titulo = ComponentesInterface.rotulo("OPERAÇÃO EM LAN", 26, FontWeight.BOLD, "cabecalho-guerra");
 
-        // Indicativo do piloto + aeronave atual
         campoIndicativo = criarCampoTexto(cfg.getNomePiloto(), "INDICATIVO", 170);
         campoIndicativo.textProperty().addListener((obs, ant, novo) -> cfg.setNomePiloto(novo));
         Label infoNave = ComponentesInterface.rotulo(
@@ -74,14 +73,12 @@ public class TelaLobbyLan {
                 infoNave);
         barraPiloto.setAlignment(Pos.CENTER);
 
-        // Abas: Criar Sala vs Entrar em Sala
         ToggleGroup grupoModo = new ToggleGroup();
         abaHost = criarBotaoAba("CRIAR SALA (HOST)", grupoModo, true);
         abaCliente = criarBotaoAba("ENTRAR EM SALA (CLIENTE)", grupoModo, false);
         HBox seletorModo = new HBox(8, abaHost, abaCliente);
         seletorModo.setAlignment(Pos.CENTER);
 
-        // Painel Host
         String ipsLocais = String.join("  |  ", DescobertaLan.listarIpsLocais());
         HBox linhaIpLocal = ComponentesInterface.linhaInformacao("SEU IP NA REDE LOCAL", ipsLocais);
         campoPortaHost = criarCampoTexto(String.valueOf(ProtocoloLan.PORTA_TCP_PADRAO), "PORTA", 95);
@@ -96,7 +93,6 @@ public class TelaLobbyLan {
         VBox painelHost = new VBox(10, linhaIpLocal, linhaPortaHost, botaoHospedar);
         painelHost.setAlignment(Pos.CENTER);
 
-        // Painel Cliente
         listaSalasBox = new VBox(5);
         listaSalasBox.getStyleClass().add("caixa-salas-lan");
         listaSalasBox.setMinHeight(98);
@@ -183,8 +179,6 @@ public class TelaLobbyLan {
         raiz.setPrefSize(ConfiguracaoJogo.LARGURA_JANELA, ConfiguracaoJogo.ALTURA_JANELA);
     }
 
-    // Hospedar sala (Host)
-
     private void alternarHospedagem() {
         if (hospedando) {
             cancelarHospedagem("Transmissão da sala cancelada.");
@@ -268,8 +262,7 @@ public class TelaLobbyLan {
                         SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
                         GerenciadorTelas.obterInstancia().iniciarPartida();
                     });
-                } catch (Throwable t){
-                    t.printStackTrace();
+                } catch (Throwable t) {
                     c.close();
                 }
 
@@ -296,7 +289,6 @@ public class TelaLobbyLan {
         }
     }
 
-    // Buscar e conectar (Cliente)
     private void buscarSalasAssincrono() {
         if (conectando) {
             return;
@@ -393,8 +385,6 @@ public class TelaLobbyLan {
 
                 @Override
                 public void disconnected(Connection c) {
-                    System.out.println("[HOST] desconectou: " + c);
-                    //futuroResposta.completeExceptionally(new IOException("Desconectado durante o handshake."));
                 }
             };
             client.addListener(listenerHandshake);
@@ -430,11 +420,10 @@ public class TelaLobbyLan {
                     SessaoLan.definirAtual(sessao, () -> GerenciadorTelas.obterInstancia().iniciarPartida());
                     GerenciadorTelas.obterInstancia().iniciarPartida();
                 });
-            }  catch (Exception e) {
-                e.printStackTrace();
+            } catch (Exception e) {
                 client.stop();
-                falharConexaoCliente("Falha ao conectar em " + ip + ":" + porta
-                        + " (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")");
+                falharConexaoCliente("Não foi possível conectar em " + ip + ":" + porta
+                        + ". Verifique se a sala está aberta e liberada no firewall.");
             }
         }, "duelo-lan-conector-cliente");
         conector.setDaemon(true);
@@ -461,7 +450,6 @@ public class TelaLobbyLan {
         listaSalasBox.setDisable(desabilitado);
     }
 
-    // Utilitários e limpeza
     private void definirStatus(String texto, boolean erro) {
         rotuloStatus.setText(texto);
         rotuloStatus.getStyleClass().removeAll("subtitulo-guerra", "subtitulo-derrota");

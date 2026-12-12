@@ -93,7 +93,6 @@ public final class SessaoLan implements OuvinteEventoJogo {
         }
     }
 
-    /** Cria a instância de Mundo correspondente ao papel desta máquina na sessão. */
     public Mundo criarMundoPartida() {
         revancheLocal = false;
         revancheRemota = false;
@@ -128,7 +127,6 @@ public final class SessaoLan implements OuvinteEventoJogo {
         }
     }
 
-    /** Processa pacotes recebidos pela rede no início de cada quadro. */
     public void processarAntesDoQuadro(Mundo mundo, MotorJogo motor) {
         MensagemLan msg;
         while ((msg = conexao.receberProxima()) != null) {
@@ -159,7 +157,6 @@ public final class SessaoLan implements OuvinteEventoJogo {
         }
     }
 
-    /** Envia o snapshot do mundo (no Host) ou as intenções do jogador (no Cliente) após simular o quadro. */
     public void aposAtualizarMundo(Mundo mundo) {
         if (!conexao.estaAtiva()) {
             return;
@@ -177,7 +174,6 @@ public final class SessaoLan implements OuvinteEventoJogo {
         }
     }
 
-    /** Envia o estado final e as estatísticas autoritativas para o Cliente encerrar a partida em sincronia. */
     public void enviarFimDeJogoAutoritativo(Mundo mundo) {
         if (!host || !conexao.estaAtiva()) {
             return;
@@ -209,8 +205,6 @@ public final class SessaoLan implements OuvinteEventoJogo {
             conexao.enviar(new PausaRemota(pausado));
         }
     }
-
-    // Revanche e mensagens fora da partida (TelaFimDeJogo)
 
     public void definirOuvinteTelaFim(java.lang.Runnable ouvinte) {
         this.ouvinteTelaFim = ouvinte;
@@ -267,8 +261,6 @@ public final class SessaoLan implements OuvinteEventoJogo {
             ouvinteTelaFim.run();
         }
     }
-
-    // Construção de snapshots e eventos espelhados (Host -> Cliente)
 
     private SnapshotMundo construirSnapshotParaCliente(Mundo mundo) {
         // No Host: mundo.getInimigo() é a nave controlada pelo Cliente; mundo.getJogador() é o Host

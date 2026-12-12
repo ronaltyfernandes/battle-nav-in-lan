@@ -15,19 +15,16 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Descoberta de salas na rede local via {@code Client.discoverHosts} do KryoNet
- * e listagem dos endereços IPv4 locais da máquina.
+ * Busca salas abertas na rede local via UDP e lista os IPs IPv4 da máquina.
  */
 public final class DescobertaLan {
 
     private DescobertaLan() {
     }
 
-    /** Sala encontrada na rede local pelo scanner UDP do KryoNet. */
     public record SalaDescoberta(String ip, int portaTcp) {
     }
 
-    /** Busca hosts KryoNet ativos na rede local pela porta UDP padrão. */
     public static List<SalaDescoberta> buscarSalas(int tempoEsperaMs) {
         Client scanner = new Client();
         Set<String> ipsEncontrados = new LinkedHashSet<>();

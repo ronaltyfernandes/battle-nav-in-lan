@@ -35,14 +35,12 @@ public class Renderizador {
     private static final double VELOCIDADE_MAPA_BASE = 76.0;
     private static final double FATOR_PARALAXE_NUVENS = 1.52;
 
-    // Imagens do cenário e HUD da arena
     private static final Image IMAGEM_MOLDURA_EXTERNA =
             ComponentesInterface.carregarImagem("/duelo/sprites/fundo_externo.png");
     private static final Map<String, Image> CACHE_CENARIO = new HashMap<>();
     private static final Image IMAGEM_ARENA_SOBREPOSICAO =
             ComponentesInterface.carregarImagem("/duelo/sprites/arena_sobreposicao.png");
 
-    // Sprites de armamentos, rastros e indicadores do caça
     private static final Image SPRITE_MISSIL =
             ComponentesInterface.carregarImagem("/duelo/sprites/missil.png");
     private static final Image SPRITE_MISSIL_ANIM =
@@ -183,7 +181,6 @@ public class Renderizador {
             double larguraMissil = alturaCorpo * PROPORCAO_MISSIL_CORPO;
             double alturaTotal = alturaCorpo * PROPORCAO_MISSIL_COM_CHAMA;
 
-            // Rastro de fumaça usando os 4 quadros da sprite rastro_fumaca.png
             if (SPRITE_RASTRO_FUMACA != null && !SPRITE_RASTRO_FUMACA.isError()) {
                 double escalaFumaca = Math.max(0.85, raio / 15.0);
                 int qtdRastro = projetil.getQuantidadeRastro();
@@ -199,7 +196,6 @@ public class Renderizador {
                 }
             }
 
-            // Míssil animado com 4 quadros de chama na própria folha de sprite
             if (SPRITE_MISSIL_ANIM != null && !SPRITE_MISSIL_ANIM.isError()) {
                 int quadro = ((int) (tempo * 18.0)) % QUADROS_MISSIL;
                 contexto.save();
@@ -272,7 +268,6 @@ public class Renderizador {
         double cosseno = Math.cos(angulo);
         double seno = Math.sin(angulo);
 
-        // Pontos da guia de mira usando sprite
         if (SPRITE_MIRA_PONTO != null && !SPRITE_MIRA_PONTO.isError()) {
             for (double distancia = 40; distancia <= 146; distancia += 14) {
                 contexto.drawImage(SPRITE_MIRA_PONTO,
@@ -282,7 +277,6 @@ public class Renderizador {
             }
         }
 
-        // Prévia de carregamento no bico usando sprites (anel_carga.png + missil.png)
         if (nave.estaCarregando() && nave.getCarga() > 0) {
             double carga = nave.getCarga();
             int potencia = nave.getPotenciaCarga();
@@ -317,7 +311,6 @@ public class Renderizador {
             }
         }
 
-        // Indicador de recarga quando esgotada usando os 8 quadros da sprite anel_recarga.png
         if (nave.estaEsgotada() && SPRITE_ANEL_RECARGA != null && !SPRITE_ANEL_RECARGA.isError()) {
             double proporcao = nave.getEnergia() / nave.getEnergiaMaxima();
             int quadroRecarga = Math.max(0, Math.min(7, (int) (proporcao * 8)));

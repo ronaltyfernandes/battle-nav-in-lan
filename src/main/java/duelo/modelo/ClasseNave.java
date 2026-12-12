@@ -3,11 +3,8 @@ package duelo.modelo;
 import duelo.configuracao.ConfiguracaoJogo;
 
 /**
- * Classe tática da nave. Cada classe possui um poder especial único
- * (acionado com SHIFT ou botão direito do mouse, com tempo de recarga).
+ * Classe tática da nave e seu poder especial (acionado com SHIFT ou botão direito).
  */
-
-//TODO colocar outra classe
 public enum ClasseNave {
 
     INTERCEPTORA("INTERCEPTORA", "FLARES",

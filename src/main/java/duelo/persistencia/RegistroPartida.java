@@ -4,7 +4,7 @@ import duelo.configuracao.Fase;
 import duelo.configuracao.ModeloNave;
 
 /**
- * Registro imutável de uma partida concluída para persistência em CSV.
+ * Dados de uma partida finalizada salvos no histórico.
  */
 public final class RegistroPartida {
 

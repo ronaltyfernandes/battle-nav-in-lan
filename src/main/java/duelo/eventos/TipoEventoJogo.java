@@ -12,6 +12,6 @@ public enum TipoEventoJogo {
     NAVE_DESTRUIDA,
     FIM_DE_JOGO,
     HABILIDADE_ATIVADA,
-    /** Local (n\u00e3o vai pela rede): proj\u00e9til inimigo cruzou a linha central e ficou vis\u00edvel/aud\u00edvel. */
+    /** Disparado localmente quando um projétil inimigo cruza a linha central. */
     PROJETIL_REVELADO
 }

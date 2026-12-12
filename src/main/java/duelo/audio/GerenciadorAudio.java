@@ -94,8 +94,6 @@ public final class GerenciadorAudio implements OuvinteEventoJogo {
         }
     }
 
-    // Reprodução
-
     public void tocar(Som som) {
         tocar(som, 1.0);
     }
@@ -151,8 +149,6 @@ public final class GerenciadorAudio implements OuvinteEventoJogo {
         }
     }
 
-    // Motor da aeronave (loop contínuo durante a partida)
-
     public void iniciarMotor() {
         motorDesejado = true;
         atualizarMotor();
@@ -188,9 +184,6 @@ public final class GerenciadorAudio implements OuvinteEventoJogo {
         });
     }
 
-    // Mudo
-
-    /** Liga/desliga todo o som. Chamar a partir da thread do JavaFX. */
     public void alternarMudo() {
         mudoAtivo = !mudoAtivo;
         mudo.set(mudoAtivo);
@@ -200,7 +193,6 @@ public final class GerenciadorAudio implements OuvinteEventoJogo {
         }
     }
 
-    /** Propriedade observável para a interface mostrar "SOM: LIGADO/DESLIGADO". */
     public BooleanProperty mudoProperty() {
         return mudo;
     }
@@ -302,7 +294,6 @@ public final class GerenciadorAudio implements OuvinteEventoJogo {
         };
     }
 
-    /** Libera o áudio ao fechar a aplicação. */
     public void encerrar() {
         motorDesejado = false;
         atualizarMotor();

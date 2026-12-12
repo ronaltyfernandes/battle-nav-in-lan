@@ -12,9 +12,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Encapsula o EndPoint do KryoNet (Server no Host ou Client no Cliente) e a conexão
- * TCP ativa da partida, enfileirando mensagens recebidas para o laço do JavaFX e
- * acompanhando o RTT (ping) automático da biblioteca.
+ * Gerencia a conexão TCP ativa da partida no KryoNet (Host ou Cliente)
+ * e enfileira as mensagens recebidas para consumo na thread do JavaFX.
  */
 public final class ConexaoLan implements AutoCloseable {
 
@@ -84,7 +83,6 @@ public final class ConexaoLan implements AutoCloseable {
         }
     }
 
-    /** Envia uma mensagem pelo TCP gerenciado pelo KryoNet. */
     public void enviar(MensagemLan mensagem) {
         if (!estaAtiva()) {
             return;
@@ -92,7 +90,6 @@ public final class ConexaoLan implements AutoCloseable {
         connection.sendTCP(mensagem);
     }
 
-    /** Retira a próxima mensagem recebida (ou null se a fila estiver vazia). */
     public MensagemLan receberProxima() {
         return recebidas.poll();
     }
@@ -109,7 +106,6 @@ public final class ConexaoLan implements AutoCloseable {
         return motivoFechamento;
     }
 
-    /** Envia aviso de saída e encerra o EndPoint do KryoNet. */
     public void desconectar(String motivo) {
         if (ativa.compareAndSet(true, false)) {
             motivoFechamento = motivo != null ? motivo : "Sessão encerrada.";
